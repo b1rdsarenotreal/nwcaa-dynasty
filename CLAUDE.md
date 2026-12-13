@@ -57,9 +57,8 @@ Realignment, Brackets, All-Sports Cup, Data. See the code comments in each
   teams, games, post, polls, settings, overrides } }, conferences, coaches }`).
   `js/sports.js` detects the sport from `league.sport` (every NWCAA app
   sets it: `tag` in `SPORTS`), then `side` (softball), then the shape of regular-season line scores (volleyball sets, 2
-  soccer halves or high-scoring basketball halves, 3 hockey periods, 4
-  football quarters of about 25 points a team, 4 field hockey quarters, 7/9
-  innings), then the name; unknown sports are named on upload
+  soccer halves, high-scoring basketball quarters, 3 hockey periods, 4
+  lacrosse or field hockey quarters, 7 innings), then the name; unknown sports are named on upload
   (`customSport`). `SPORTS` is in season order (fall, winter, spring).
 - `js/extract.js` keeps only a summary per season (records, conference and
   coach, conference titles, national tournament finish and wins, final poll
@@ -106,13 +105,10 @@ Realignment, Brackets, All-Sports Cup, Data. See the code comments in each
   (standings, the conference tournament bracket from each season's `ct`,
   EXTRACT_VERSION 4, members in the national tournament, champions by
   season). Conference-title banners and the Schools page link here.
-- The AAU look (Nov. 2026, as in the dynasty apps): a two-row top bar (the
-  AAU block wordmark, `img/aau-block.svg`, and "Dynasty", then the menu);
-  navy `--board`, gold `--optic`; Oswald headings (uppercase page titles),
-  Saira Condensed numbers, Inter text. National tournament brackets put
-  the finals on a navy panel under the wordmark and each winner's score in
-  a box of its school's color; a board wider than the page shrinks to fit
-  (down to 72%).
+- National tournament brackets put the finals on a plum panel under the
+  NWCAA wordmark (`img/nwcaa-word.svg`) and each winner's score in a box of
+  its school's color; a board wider than the page shrinks to fit (down to
+  72%). The look itself is under "What differs from AAU Dynasty".
 - Uploads merge per sport: new seasons replace, older seasons are kept
   (`mergeDynasty` in `js/store.js`). History is in IndexedDB under
   `nwcaa-dynasty`.
