@@ -2,12 +2,13 @@
 // alignment (Dec. 2026, 76 schools in nine conferences). `sports` is each
 // school's women's programs among the NWCAA's ten, from the NCAA Division I
 // program lists (Wikipedia, NCAA RPI and team listings, Dec. 2026); Minnesota
-// Duluth is Division II apart from ice hockey, so it plays hockey only.
+// Duluth plays all ten (the owner's call; it is Division II apart from
+// hockey in real life).
 // The commissioner changes any of it on the Membership page. Bump
 // DIRECTORY_VERSION when this list changes, so browsers holding an older
 // imported copy of these schools pick up the new one.
 
-export const DIRECTORY_VERSION = '2026-12-13';
+export const DIRECTORY_VERSION = '2026-12-13b';
 
 export const DIRECTORY_SCHOOLS = {
   "Stanford": {"abbr":"STAN","mascot":"Cardinal","color":"#8C1515","altColor":"#FFFFFF","city":"Stanford, Calif.","conference":"Pac-10","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","water-polo","tennis","softball","w-lacrosse","beach-volleyball"]},
@@ -66,7 +67,7 @@ export const DIRECTORY_SCHOOLS = {
   "Florida Gulf Coast": {"abbr":"FGCU","mascot":"Eagles","color":"#00285E","altColor":"#009CDE","city":"Fort Myers, Fla.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","beach-volleyball"]},
   "Rice": {"abbr":"RICE","mascot":"Owls","color":"#00205B","altColor":"#C1C6C8","city":"Houston, Texas","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
   "South Dakota State": {"abbr":"SDST","mascot":"Jackrabbits","color":"#0033A0","altColor":"#FFD100","city":"Brookings, S.D.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
-  "Minnesota Duluth": {"abbr":"UMD","mascot":"Bulldogs","color":"#7A0019","altColor":"#FFCC33","city":"Duluth, Minn.","conference":"Conference-USA","sports":["w-hockey"]},
+  "Minnesota Duluth": {"abbr":"UMD","mascot":"Bulldogs","color":"#7A0019","altColor":"#FFCC33","city":"Duluth, Minn.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","water-polo","tennis","softball","w-lacrosse","beach-volleyball"]},
   "Hawaii": {"abbr":"HAW","mascot":"Rainbow Wahine","color":"#024731","altColor":"#FFFFFF","city":"Honolulu, Hawaii","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","beach-volleyball"]},
   "Long Beach State": {"abbr":"LBSU","mascot":"Beach","color":"#000000","altColor":"#FFC72A","city":"Long Beach, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","beach-volleyball"]},
   "Pepperdine": {"abbr":"PEPP","mascot":"Waves","color":"#00205B","altColor":"#EE7623","city":"Malibu, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","tennis","beach-volleyball"]},

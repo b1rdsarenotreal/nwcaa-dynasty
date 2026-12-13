@@ -31,7 +31,7 @@ apps: changes there aren't ported here, or here there, unless the owner asks.
   schools in nine conferences (Pac-10, Big 12, SEC, Big Ten, ACC, Big East,
   Northeast Conference, Conference-USA, WAC), each with `sports` (its
   programs among the ten, from the NCAA Division I program lists; Minnesota
-  Duluth plays hockey only). Bump `DIRECTORY_VERSION` when it changes: a
+  Duluth plays all ten, the owner's call). Bump `DIRECTORY_VERSION` when it changes: a
   browser's saved directory from before that version gives way to the
   built-in list (schools added only in that browser are kept).
 - Realignment has a founding mode ("Membership") while no sport app has a

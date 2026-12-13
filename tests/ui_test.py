@@ -68,7 +68,7 @@ with sync_playwright() as p:
     assert "Stanford" in pac and len(pac) == 9, pac
     assert pg.locator('[data-drop="Northeast Conference"] .ra-chip').count() == 8
     pg.click('[data-edit="Minnesota Duluth"]')
-    assert pg.eval_on_selector_all('.ra-sports input:checked', "els => els.map(e => e.value)") == ["w-hockey"]
+    assert len(pg.eval_on_selector_all('.ra-sports input:checked', "els => els.map(e => e.value)")) == 10, "Duluth plays every sport"
     pg.click("#modal [data-x]")
     pg.click("#ra-import")
     pg.fill("#ri-text", 'School,Abbr,Mascot,City,Color,Alt,Conference\nAurora State,AUR,Owls,"Aurora, Colo.",#5b2a86,#ffc24b,Pacific Conference\nBayview,BAY,Gulls,"Bayview, Calif.",0a6e8a,ffffff,Pacific Conference\nCedar Ridge,CR,Hawks,"Cedar Ridge, Iowa",#2e7d32,#ffffff,Heartland Conference\nDelmar\tDEL\tDolphins')
