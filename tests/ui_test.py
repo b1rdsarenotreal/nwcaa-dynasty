@@ -182,6 +182,22 @@ with sync_playwright() as p:
     t = visit(pg, "#/data")
     assert t.count("Remove") == 7, "restored from the history backup"
 
+    # A sport app opened but no season started (the app saves its new
+    # dynasty right away): still Membership, and a plan saved earlier, back
+    # when that ended founding mode, goes into the school list.
+    keep = pg.evaluate("new Promise(res => { const r = indexedDB.open('nwcaa-realignment'); r.onsuccess = () => { const g = r.result.transaction('kv').objectStore('kv').get('directory'); g.onsuccess = () => res(g.result); }; })")
+    vb = {"name": "NWCAA Volleyball", "sport": "volleyball", "side": "women", "currentYear": 2030, "conferences": {"Big East": {"abbr": "BE"}}, "seasons": {"2030": {"year": 2030, "teams": {"Villanova": {"school": "Villanova", "conference": "Big East"}}, "games": [{"id": 1, "type": "regular", "week": 1, "home": "Villanova", "away": "Villanova", "final": False}], "post": {}, "polls": {}, "settings": {}}}}
+    plan = {"id": "rold", "saved": "2026-12-13T00:00:00Z", "schools": {"Villanova": "Big East", "Gonzaga Tech": "Big East"}, "conferences": {}, "joins": ["Gonzaga Tech"], "left": [], "info": {"Gonzaga Tech": {"abbr": "GT", "color": "#123456", "sports": ["w-volleyball"]}}}
+    pg.evaluate("""async ([txt, plan]) => { const put = (db, key, val, store = 'kv') => new Promise((res, rej) => { const r = indexedDB.open(db); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { const t = r.result.transaction('kv', 'readwrite'); t.objectStore('kv').put(val, key); t.oncomplete = () => { r.result.close(); res(); }; t.onerror = rej; }; }); await put('nwcaa-volleyball', 'nwcaa-volleyball-league', JSON.parse(txt)); await put('nwcaa-realignment', 'plan', plan); }""", [json.dumps(vb), plan])
+    pg.goto(U + "#/realign"); pg.reload(); pg.wait_for_function("document.querySelector('#app').innerText.toUpperCase().includes('MEMBERSHIP')", timeout=15000)
+    pg.wait_for_timeout(500)
+    assert pg.locator("#ra-save").count() == 0, "no plan to save before a season starts"
+    d = pg.evaluate("new Promise(res => { const r = indexedDB.open('nwcaa-realignment'); r.onsuccess = () => { const tx = r.result.transaction('kv'); const g = tx.objectStore('kv').get('directory'), p = tx.objectStore('kv').get('plan'); tx.oncomplete = () => res({ d: g.result, p: p.result || null }); }; })")
+    assert d["d"]["schools"]["Gonzaga Tech"]["conference"] == "Big East" and d["d"]["schools"]["Gonzaga Tech"]["sports"] == ["w-volleyball"], d["d"]["schools"].get("Gonzaga Tech")
+    assert d["p"] is None, "the folded plan is cleared"
+    assert "Gonzaga Tech" in pg.locator("#app").inner_text()
+    pg.evaluate("""async keep => { await new Promise(res => { const r = indexedDB.deleteDatabase('nwcaa-volleyball'); r.onsuccess = r.onerror = r.onblocked = () => res(); }); await new Promise(res => { const r = indexedDB.open('nwcaa-realignment'); r.onsuccess = () => { const t = r.result.transaction('kv', 'readwrite'); t.objectStore('kv').put(keep, 'directory'); t.oncomplete = () => { r.result.close(); res(); }; }; }); }""", keep)
+
     # The hub reads the sport apps' saves from this browser (same site):
     # put the basketball fixture where NWCAA Basketball will keep it, with
     # its last season not started (so the calendar shows games to play).

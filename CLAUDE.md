@@ -34,15 +34,21 @@ apps: changes there aren't ported here, or here there, unless the owner asks.
   Duluth plays all ten, the owner's call). Bump `DIRECTORY_VERSION` when it changes: a
   browser's saved directory from before that version gives way to the
   built-in list (schools added only in that browser are kept).
-- Realignment has a founding mode ("Membership") while no sport app has a
-  save in this browser: schools added by hand or imported (`parseSchoolList`:
+- Realignment has a founding mode ("Membership") while no sport app in this
+  browser has started a season (`started` in `js/realign.js`: a final game,
+  an open offseason or a second season; an app saves its new dynasty as soon
+  as it opens, so a save alone doesn't end it, the owner's report, Dec. 2026): schools added by hand or imported (`parseSchoolList`:
   CSV/TSV lines `school, abbr, mascot, city, color, alt color, conference,
   logo`, or the Download list JSON) and every move are kept at once in
   'directory' ({ schools: name -> { abbr, mascot, city, color, altColor,
   logo, conference, sports: [sport ids] }, conferences, base }), layered over
-  `js/directory.js`. The sport apps should start new leagues from both. Once
-  saves exist it is the AAU realignment board; while fewer than three apps
-  have saves, a conference in any of them counts as an all-sports conference.
+  `js/directory.js`. The sport apps start new leagues from both, and an
+  unstarted dynasty takes later changes when it loads or its tab comes back
+  into view. A plan saved earlier while no season had started is folded into
+  the directory and cleared (`foldPlan`). Once a season has started it is the
+  AAU realignment board (only started saves count); while fewer than three
+  apps have started, a conference in any of them counts as an all-sports
+  conference.
 - Moving the school list between browsers (the owner's ask, Dec. 2026):
   Download list and Import a list are on the Realignment page in both
   modes, and on the Data page (School list card: `downloadSchoolList`,

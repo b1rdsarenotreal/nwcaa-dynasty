@@ -12,11 +12,11 @@
 // skips it for that sport). The apps mark a plan applied or skipped in their
 // own save (`league.realign[planId]`), which this page reads.
 
-import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261213133221';
-import { logoFor } from './logos.js?v=20261213133221';
-import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES, DIRECTORY_VERSION } from './directory.js?v=20261213133221';
-import { openApp, appHref } from './live.js?v=20261213133221';
-import { SPORTS } from './sports.js?v=20261213133221';
+import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261213140449';
+import { logoFor } from './logos.js?v=20261213140449';
+import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES, DIRECTORY_VERSION } from './directory.js?v=20261213140449';
+import { openApp, appHref } from './live.js?v=20261213140449';
+import { SPORTS } from './sports.js?v=20261213140449';
 
 export const REALIGN_KEY = 'nwcaa-realignment';
 const OUT = '__out__'; // the "Not in the NWCAA" tray
@@ -60,6 +60,25 @@ async function writePlan(plan) {
   if (ok) planCache = plan;
   return ok;
 }
+// Puts a saved plan's placements into the directory (founding mode only).
+async function foldPlan() {
+  const plan = readPlan();
+  if (!plan) return 0;
+  const DS = dirSchools(), DC = dirConfs();
+  let n = 0;
+  for (const [c, info] of Object.entries(plan.conferences || {})) if (!DC[c]) { dirCache.conferences[c] = { ...info }; n++; }
+  const placed = plan.schools || {};
+  for (const [school, c] of Object.entries(placed)) {
+    const cur = DS[school] || {};
+    if (cur.conference === c && !plan.info?.[school]) continue;
+    dirCache.schools[school] = { ...cur, ...(plan.info?.[school] || {}), conference: c };
+    n++;
+  }
+  for (const school of plan.left || plan.leaves || []) if (DS[school]?.conference && !placed[school]) { dirCache.schools[school] = { ...DS[school], conference: null }; n++; }
+  if (!(await saveDirectory())) return 0;
+  await clearPlan();
+  return n;
+}
 async function clearPlan() {
   try { await idbDo('readwrite', st => st.delete('plan')); } catch { /* ignore */ }
   try { localStorage.removeItem(REALIGN_KEY); } catch { /* ignore */ }
@@ -90,8 +109,15 @@ async function saveDirectory() {
 }
 export const dirSchools = () => ({ ...DIRECTORY_SCHOOLS, ...dirCache.schools });
 export const dirConfs = () => ({ ...DIRECTORY_CONFERENCES, ...dirCache.conferences });
-// Founding mode: no sport app has a save here yet, so edits go straight to the directory.
-const founding = () => !(ctx.live || []).length;
+// A sport app's dynasty has started once a match is final, its offseason is
+// open or it has a second season. Opening an app saves a dynasty right away,
+// so a save alone doesn't count: until a season starts, the apps pick up the
+// founding list (an unstarted dynasty takes it on its next load).
+export const started = l => !!l && (!!l.draft || Object.keys(l.seasons || {}).length > 1 || Object.values(l.seasons || {}).some(se => (se?.games || []).some(g => g?.final)));
+const liveStarted = () => (ctx.live || []).filter(x => started(x.league));
+// Founding mode: no sport has started a season here yet, so edits go
+// straight to the directory.
+const founding = () => !liveStarted().length;
 
 const CONF_LINKS = {
   bigten: 'https://content.sportslogos.net/logos/153/4661/full/big_ten_conference_logo_primary_20115933.png',
@@ -107,7 +133,7 @@ const confUrl = u => { const m = /^img\/conf\/(\w+)\.svg$/.exec(u || ''); return
 // apps' saves that several sports share (a conference made by hand).
 function currentAlignment() {
   const votes = {}, confInfo = {}, confSports = {};
-  for (const { league, sport } of ctx.live || []) {
+  for (const { league, sport } of liveStarted()) {
     const teams = league.draft?.teams || league.seasons?.[league.currentYear]?.teams || {};
     for (const [s, t] of Object.entries(teams)) {
       if (!t?.conference || t.conference === 'Independent') continue;
@@ -119,7 +145,7 @@ function currentAlignment() {
   const allSports = new Set(Object.keys(dirConfs()));
   // A conference several sports share (all of them while fewer than three
   // sport apps have saves, as early in the NWCAA).
-  const need = Math.min(3, (ctx.live || []).length || 1);
+  const need = Math.min(3, liveStarted().length || 1);
   for (const [c, set] of Object.entries(confSports)) if (set.size >= need) allSports.add(c);
   const schools = {};
   for (const [s, v] of Object.entries(votes)) {
@@ -179,6 +205,10 @@ export function renderRealign() {
   if (!ctx.liveStamp) { app.innerHTML = '<div class="empty">Reading the sport apps…</div>'; return; }
   // The saves are read after the first draw: start again from them unless
   // the board has been edited.
+  // A plan saved while the board was in realignment mode before any season
+  // started (opening a sport app used to end founding mode): its moves and
+  // joins are founding changes, so they go into the school list.
+  if (founding() && readPlan() && !ctx.raFolding) { ctx.raFolding = true; foldPlan().then(n => { ctx.raFolding = false; state = null; if (n) toast(`${n} change${n === 1 ? '' : 's'} from the saved plan moved into the founding list.`); renderRealign(); }); return; }
   if (!state || (!state.edited && state.stamp !== (ctx.liveStamp || 0))) startState();
   const found = founding();
   const { schools, conferences, base } = state;
