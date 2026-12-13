@@ -12,11 +12,11 @@
 // skips it for that sport). The apps mark a plan applied or skipped in their
 // own save (`league.realign[planId]`), which this page reads.
 
-import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261213121352';
-import { logoFor } from './logos.js?v=20261213121352';
-import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES } from './directory.js?v=20261213121352';
-import { openApp, appHref } from './live.js?v=20261213121352';
-import { SPORTS } from './sports.js?v=20261213121352';
+import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261213130148';
+import { logoFor } from './logos.js?v=20261213130148';
+import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES, DIRECTORY_VERSION } from './directory.js?v=20261213130148';
+import { openApp, appHref } from './live.js?v=20261213130148';
+import { SPORTS } from './sports.js?v=20261213130148';
 
 export const REALIGN_KEY = 'nwcaa-realignment';
 const OUT = '__out__'; // the "Not in the NWCAA" tray
@@ -75,10 +75,18 @@ export async function loadDirectory() {
   let d = null;
   try { d = await idbDo('readonly', st => st.get('directory')); } catch { /* none yet */ }
   dirCache = { schools: { ...(d?.schools || {}) }, conferences: { ...(d?.conferences || {}) } };
+  // A copy saved before this version of js/directory.js (such as the
+  // owner's import of the founding list): the built-in list wins for the
+  // schools and conferences it has; schools added only here are kept.
+  if (d && d.base !== DIRECTORY_VERSION) {
+    for (const k of Object.keys(DIRECTORY_SCHOOLS)) delete dirCache.schools[k];
+    for (const k of Object.keys(DIRECTORY_CONFERENCES)) delete dirCache.conferences[k];
+    await saveDirectory();
+  }
   return dirCache;
 }
 async function saveDirectory() {
-  try { await idbDo('readwrite', st => st.put(dirCache, 'directory')); return true; } catch (e) { console.warn('saving the directory failed', e); toast('This browser would not save the school list.', true); return false; }
+  try { await idbDo('readwrite', st => st.put({ ...dirCache, base: DIRECTORY_VERSION }, 'directory')); return true; } catch (e) { console.warn('saving the directory failed', e); toast('This browser would not save the school list.', true); return false; }
 }
 export const dirSchools = () => ({ ...DIRECTORY_SCHOOLS, ...dirCache.schools });
 export const dirConfs = () => ({ ...DIRECTORY_CONFERENCES, ...dirCache.conferences });
@@ -445,7 +453,7 @@ function importModal() {
   modal.showModal();
 }
 function exportDirectory() {
-  const blob = new Blob([JSON.stringify({ nwcaa: 'school-list', saved: new Date().toISOString(), schools: dirCache.schools, conferences: dirCache.conferences }, null, 1)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ nwcaa: 'school-list', saved: new Date().toISOString(), schools: dirSchools(), conferences: dirConfs() }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = `NWCAA-Schools-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);

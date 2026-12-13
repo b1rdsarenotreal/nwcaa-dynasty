@@ -3,7 +3,7 @@
 // backup again replaces that sport's seasons with the new ones and keeps any
 // older seasons the new file no longer has. Download/Restore move it.
 
-import { SPORTS, sportWord, sportFamily } from './sports.js?v=20261213121352';
+import { SPORTS, sportWord, sportFamily } from './sports.js?v=20261213130148';
 // Its own database, 'nwcaa-dynasty'. (The AAU hub started from an older
 // record book's database; the NWCAA has none, so OLD_DB is null.)
 const DB = 'nwcaa-dynasty', STORE = 'kv', KEY = 'nwcaa-dynasty';

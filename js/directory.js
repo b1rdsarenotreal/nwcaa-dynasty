@@ -1,11 +1,102 @@
-// The NWCAA's starting schools and conferences, for the Realignment page.
-// Empty until the owner's school list comes in (Dec. 2026); schools and
-// conferences added on the Realignment page are kept in this browser
-// (js/realign.js, `nwcaa-realignment`, key 'schools') and merged in there.
-// Same shape as the AAU hub's: name -> { abbr, mascot, color, altColor,
-// city, conference, logo?, joins?, crop? }.
+// The NWCAA's founding schools and conferences: the owner's list and
+// alignment (Dec. 2026, 76 schools in nine conferences). `sports` is each
+// school's women's programs among the NWCAA's ten, from the NCAA Division I
+// program lists (Wikipedia, NCAA RPI and team listings, Dec. 2026); Minnesota
+// Duluth is Division II apart from ice hockey, so it plays hockey only.
+// The commissioner changes any of it on the Membership page. Bump
+// DIRECTORY_VERSION when this list changes, so browsers holding an older
+// imported copy of these schools pick up the new one.
 
-export const DIRECTORY_SCHOOLS = {};
+export const DIRECTORY_VERSION = '2026-12-13';
+
+export const DIRECTORY_SCHOOLS = {
+  "Stanford": {"abbr":"STAN","mascot":"Cardinal","color":"#8C1515","altColor":"#FFFFFF","city":"Stanford, Calif.","conference":"Pac-10","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","water-polo","tennis","softball","w-lacrosse","beach-volleyball"]},
+  "California": {"abbr":"CAL","mascot":"Golden Bears","color":"#003262","altColor":"#FDB515","city":"Berkeley, Calif.","conference":"Pac-10","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","water-polo","tennis","softball","w-lacrosse","beach-volleyball"]},
+  "UCLA": {"abbr":"UCLA","mascot":"Bruins","color":"#2D68C4","altColor":"#F2A900","city":"Los Angeles, Calif.","conference":"Pac-10","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","beach-volleyball"]},
+  "USC": {"abbr":"USC","mascot":"Trojans","color":"#990000","altColor":"#FFC72C","city":"Los Angeles, Calif.","conference":"Pac-10","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","w-lacrosse","beach-volleyball"]},
+  "Oregon": {"abbr":"ORE","mascot":"Ducks","color":"#154733","altColor":"#FEE123","city":"Eugene, Ore.","conference":"Pac-10","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","w-lacrosse","beach-volleyball"]},
+  "Arizona": {"abbr":"ARIZ","mascot":"Wildcats","color":"#0C234B","altColor":"#AB0520","city":"Tucson, Ariz.","conference":"Pac-10","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","beach-volleyball"]},
+  "Arizona State": {"abbr":"ASU","mascot":"Sun Devils","color":"#8C1D40","altColor":"#FFC627","city":"Tempe, Ariz.","conference":"Pac-10","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","w-lacrosse","beach-volleyball"]},
+  "Utah": {"abbr":"UTAH","mascot":"Utes","color":"#CC0000","altColor":"#FFFFFF","city":"Salt Lake City, Utah","conference":"Pac-10","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "BYU": {"abbr":"BYU","mascot":"Cougars","color":"#002E5D","altColor":"#FFFFFF","city":"Provo, Utah","conference":"Pac-10","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Texas": {"abbr":"TEX","mascot":"Longhorns","color":"#BF5700","altColor":"#FFFFFF","city":"Austin, Texas","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","beach-volleyball"]},
+  "Texas A&M": {"abbr":"TAMU","mascot":"Aggies","color":"#500000","altColor":"#FFFFFF","city":"College Station, Texas","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Oklahoma": {"abbr":"OU","mascot":"Sooners","color":"#841617","altColor":"#FDF9D8","city":"Norman, Okla.","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Nebraska": {"abbr":"NEB","mascot":"Cornhuskers","color":"#E41C38","altColor":"#FFFFFF","city":"Lincoln, Neb.","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","beach-volleyball"]},
+  "Arkansas": {"abbr":"ARK","mascot":"Razorbacks","color":"#9D2235","altColor":"#FFFFFF","city":"Fayetteville, Ark.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Ohio State": {"abbr":"OSU","mascot":"Buckeyes","color":"#BB0000","altColor":"#666666","city":"Columbus, Ohio","conference":"Big Ten","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","tennis","softball","w-lacrosse"]},
+  "Michigan": {"abbr":"MICH","mascot":"Wolverines","color":"#00274C","altColor":"#FFCB05","city":"Ann Arbor, Mich.","conference":"Big Ten","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","water-polo","tennis","softball","w-lacrosse"]},
+  "Wisconsin": {"abbr":"WIS","mascot":"Badgers","color":"#C5050C","altColor":"#FFFFFF","city":"Madison, Wis.","conference":"Big Ten","sports":["w-volleyball","w-soccer","w-basketball","w-hockey","tennis","softball"]},
+  "Minnesota": {"abbr":"MINN","mascot":"Golden Gophers","color":"#7A0019","altColor":"#FFCC33","city":"Minneapolis, Minn.","conference":"Big Ten","sports":["w-volleyball","w-soccer","w-basketball","w-hockey","tennis","softball"]},
+  "Iowa": {"abbr":"IOWA","mascot":"Hawkeyes","color":"#000000","altColor":"#FFCD00","city":"Iowa City, Iowa","conference":"Big Ten","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball"]},
+  "Northwestern": {"abbr":"NU","mascot":"Wildcats","color":"#4E2A84","altColor":"#FFFFFF","city":"Evanston, Ill.","conference":"Big Ten","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "Notre Dame": {"abbr":"ND","mascot":"Fighting Irish","color":"#0C2340","altColor":"#C99700","city":"Notre Dame, Ind.","conference":"Big Ten","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","w-lacrosse"]},
+  "Penn State": {"abbr":"PSU","mascot":"Nittany Lions","color":"#041E42","altColor":"#FFFFFF","city":"University Park, Pa.","conference":"Big Ten","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","tennis","softball","w-lacrosse"]},
+  "Maryland": {"abbr":"MD","mascot":"Terrapins","color":"#E03A3E","altColor":"#FFD520","city":"College Park, Md.","conference":"ACC","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "Florida": {"abbr":"FLA","mascot":"Gators","color":"#0021A5","altColor":"#FA4616","city":"Gainesville, Fla.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","w-lacrosse"]},
+  "Florida State": {"abbr":"FSU","mascot":"Seminoles","color":"#782F40","altColor":"#CEB888","city":"Tallahassee, Fla.","conference":"ACC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","w-lacrosse","beach-volleyball"]},
+  "Georgia": {"abbr":"UGA","mascot":"Bulldogs","color":"#BA0C2F","altColor":"#000000","city":"Athens, Ga.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "LSU": {"abbr":"LSU","mascot":"Tigers","color":"#461D7C","altColor":"#FDD023","city":"Baton Rouge, La.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","beach-volleyball"]},
+  "Tennessee": {"abbr":"TENN","mascot":"Lady Vols","color":"#FF8200","altColor":"#58595B","city":"Knoxville, Tenn.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Alabama": {"abbr":"ALA","mascot":"Crimson Tide","color":"#9E1B32","altColor":"#FFFFFF","city":"Tuscaloosa, Ala.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Auburn": {"abbr":"AUB","mascot":"Tigers","color":"#0C2340","altColor":"#E87722","city":"Auburn, Ala.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Kentucky": {"abbr":"UK","mascot":"Wildcats","color":"#0033A0","altColor":"#FFFFFF","city":"Lexington, Ky.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Louisville": {"abbr":"LOU","mascot":"Cardinals","color":"#AD0000","altColor":"#000000","city":"Louisville, Ky.","conference":"ACC","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "South Carolina": {"abbr":"SC","mascot":"Gamecocks","color":"#73000A","altColor":"#000000","city":"Columbia, S.C.","conference":"SEC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","beach-volleyball"]},
+  "Clemson": {"abbr":"CLEM","mascot":"Tigers","color":"#F56600","altColor":"#522D80","city":"Clemson, S.C.","conference":"ACC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","w-lacrosse"]},
+  "North Carolina": {"abbr":"UNC","mascot":"Tar Heels","color":"#7BAFD4","altColor":"#13294B","city":"Chapel Hill, N.C.","conference":"ACC","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "Duke": {"abbr":"DUKE","mascot":"Blue Devils","color":"#00539B","altColor":"#FFFFFF","city":"Durham, N.C.","conference":"ACC","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "Virginia": {"abbr":"UVA","mascot":"Cavaliers","color":"#232D4B","altColor":"#F84C1E","city":"Charlottesville, Va.","conference":"ACC","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "NC State": {"abbr":"NCST","mascot":"Wolfpack","color":"#CC0000","altColor":"#000000","city":"Raleigh, N.C.","conference":"ACC","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Boston College": {"abbr":"BC","mascot":"Eagles","color":"#98002E","altColor":"#BC9B6A","city":"Chestnut Hill, Mass.","conference":"Big East","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","tennis","softball","w-lacrosse"]},
+  "UConn": {"abbr":"CONN","mascot":"Huskies","color":"#000E2F","altColor":"#FFFFFF","city":"Storrs, Conn.","conference":"Big East","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","tennis","softball","w-lacrosse"]},
+  "Villanova": {"abbr":"NOVA","mascot":"Wildcats","color":"#00205B","altColor":"#13B5EA","city":"Villanova, Pa.","conference":"Big East","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","water-polo","tennis","softball","w-lacrosse"]},
+  "Creighton": {"abbr":"CREI","mascot":"Bluejays","color":"#005CA9","altColor":"#FFFFFF","city":"Omaha, Neb.","conference":"Big East","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Marquette": {"abbr":"MARQ","mascot":"Golden Eagles","color":"#003366","altColor":"#FFCC00","city":"Milwaukee, Wis.","conference":"Big East","sports":["w-volleyball","w-soccer","w-basketball","tennis","w-lacrosse"]},
+  "Gonzaga": {"abbr":"GONZ","mascot":"Bulldogs","color":"#041E42","altColor":"#C8102E","city":"Spokane, Wash.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","tennis"]},
+  "Dayton": {"abbr":"DAY","mascot":"Flyers","color":"#CE1141","altColor":"#004B8D","city":"Dayton, Ohio","conference":"Big East","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Princeton": {"abbr":"PRIN","mascot":"Tigers","color":"#E77500","altColor":"#000000","city":"Princeton, N.J.","conference":"Northeast Conference","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","water-polo","tennis","softball","w-lacrosse"]},
+  "Harvard": {"abbr":"HARV","mascot":"Crimson","color":"#A51C30","altColor":"#FFFFFF","city":"Cambridge, Mass.","conference":"Northeast Conference","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","water-polo","tennis","softball","w-lacrosse"]},
+  "Northeastern": {"abbr":"NEU","mascot":"Huskies","color":"#C8102E","altColor":"#000000","city":"Boston, Mass.","conference":"Northeast Conference","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey"]},
+  "Colgate": {"abbr":"COLG","mascot":"Raiders","color":"#821019","altColor":"#FFFFFF","city":"Hamilton, N.Y.","conference":"Northeast Conference","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","tennis","softball","w-lacrosse"]},
+  "Delaware": {"abbr":"DEL","mascot":"Blue Hens","color":"#00539F","altColor":"#FFD200","city":"Newark, Del.","conference":"Northeast Conference","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","tennis","softball","w-lacrosse"]},
+  "James Madison": {"abbr":"JMU","mascot":"Dukes","color":"#450084","altColor":"#CBB677","city":"Harrisonburg, Va.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "Old Dominion": {"abbr":"ODU","mascot":"Monarchs","color":"#003057","altColor":"#7C878E","city":"Norfolk, Va.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","w-lacrosse"]},
+  "Liberty": {"abbr":"LIB","mascot":"Flames","color":"#002D62","altColor":"#C41230","city":"Lynchburg, Va.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","tennis","softball","w-lacrosse"]},
+  "Florida Gulf Coast": {"abbr":"FGCU","mascot":"Eagles","color":"#00285E","altColor":"#009CDE","city":"Fort Myers, Fla.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","beach-volleyball"]},
+  "Rice": {"abbr":"RICE","mascot":"Owls","color":"#00205B","altColor":"#C1C6C8","city":"Houston, Texas","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "South Dakota State": {"abbr":"SDST","mascot":"Jackrabbits","color":"#0033A0","altColor":"#FFD100","city":"Brookings, S.D.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Minnesota Duluth": {"abbr":"UMD","mascot":"Bulldogs","color":"#7A0019","altColor":"#FFCC33","city":"Duluth, Minn.","conference":"Conference-USA","sports":["w-hockey"]},
+  "Hawaii": {"abbr":"HAW","mascot":"Rainbow Wahine","color":"#024731","altColor":"#FFFFFF","city":"Honolulu, Hawaii","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","beach-volleyball"]},
+  "Long Beach State": {"abbr":"LBSU","mascot":"Beach","color":"#000000","altColor":"#FFC72A","city":"Long Beach, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","beach-volleyball"]},
+  "Pepperdine": {"abbr":"PEPP","mascot":"Waves","color":"#00205B","altColor":"#EE7623","city":"Malibu, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","tennis","beach-volleyball"]},
+  "Loyola Marymount": {"abbr":"LMU","mascot":"Lions","color":"#AB0C2F","altColor":"#00205B","city":"Los Angeles, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","beach-volleyball"]},
+  "San Diego State": {"abbr":"SDSU","mascot":"Aztecs","color":"#A6192E","altColor":"#000000","city":"San Diego, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","w-lacrosse"]},
+  "UC Santa Barbara": {"abbr":"UCSB","mascot":"Gauchos","color":"#003660","altColor":"#FEBC11","city":"Santa Barbara, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball"]},
+  "UC Irvine": {"abbr":"UCI","mascot":"Anteaters","color":"#0064A4","altColor":"#FFD200","city":"Irvine, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis"]},
+  "San Jose State": {"abbr":"SJSU","mascot":"Spartans","color":"#0055A2","altColor":"#E5A823","city":"San Jose, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball","beach-volleyball"]},
+  "Baylor": {"abbr":"BU","mascot":"Bears","color":"#154734","altColor":"#FFB81C","city":"Waco, Texas","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "TCU": {"abbr":"TCU","mascot":"Horned Frogs","color":"#4D1979","altColor":"#FFFFFF","city":"Fort Worth, Texas","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis","beach-volleyball"]},
+  "Texas Tech": {"abbr":"TTU","mascot":"Red Raiders","color":"#CF4044","altColor":"#000000","city":"Lubbock, Texas","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball"]},
+  "Kansas State": {"abbr":"KSU","mascot":"Wildcats","color":"#512888","altColor":"#D1D1D1","city":"Manhattan, Kansas","conference":"Big 12","sports":["w-volleyball","w-soccer","w-basketball","tennis"]},
+  "Denver": {"abbr":"DEN","mascot":"Pioneers","color":"#8B2332","altColor":"#8B6F4B","city":"Denver, Colorado","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","tennis","w-lacrosse"]},
+  "Long Island": {"abbr":"LIU","mascot":"Sharks","color":"#69B3E7","altColor":"#FFC72C","city":"Long Island, New York","conference":"Northeast Conference","sports":["w-volleyball","w-soccer","field-hockey","w-basketball","w-hockey","water-polo","tennis","softball","w-lacrosse"]},
+  "California Baptist": {"abbr":"CBU","mascot":"Lancers","color":"#002554","altColor":"#A37400","city":"Riverside, Calif.","conference":"Conference-USA","sports":["w-volleyball","w-soccer","w-basketball","water-polo","tennis","softball"]},
+  "San Francisco": {"abbr":"SFU","mascot":"Dons","color":"#FDBB30","altColor":"#00543C","city":"San Francisco, Calif.","conference":"WAC","sports":["w-volleyball","w-soccer","w-basketball","tennis","beach-volleyball"]},
+  "Delaware State": {"abbr":"DSU","mascot":"Hornets","color":"#CC2131","altColor":"#3A9BD9","city":"Dover, Delaware","conference":"Northeast Conference","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","w-lacrosse"]},
+  "Wagner": {"abbr":"WAG","mascot":"Seahawks","color":"#00483A","altColor":"#B9BBBD","city":"Staten Island, New York","conference":"Northeast Conference","sports":["w-soccer","field-hockey","w-basketball","water-polo","tennis","softball","w-lacrosse"]},
+  "Cincinnati": {"abbr":"CINCY","mascot":"Bearcats","color":"#E00122","altColor":"#000000","city":"Cincinnati, Ohio","conference":"Big East","sports":["w-volleyball","w-soccer","w-basketball","tennis","softball","w-lacrosse"]},
+};
 
 // name -> { abbr, color, altColor, logo }
-export const DIRECTORY_CONFERENCES = {};
+export const DIRECTORY_CONFERENCES = {
+  "Pac-10": {"abbr":"PAC","color":"#00539F","altColor":"#FFB81C","logo":"https://content.sportslogos.net/logos/153/4945/full/pacific-10_conference_logo_wordmark_1995_sportslogosnet-1134.png"},
+  "Big 12": {"abbr":"B12","color":"#C8102E","altColor":"#FFFFFF"},
+  "SEC": {"abbr":"SEC","color":"#0B2240","altColor":"#C99700"},
+  "Big Ten": {"abbr":"B1G","color":"#0088CE","altColor":"#FFFFFF","logo":"https://content.sportslogos.net/logos/153/4661/full/big_ten_conference_logo_primary_20115933.png"},
+  "ACC": {"abbr":"ACC","color":"#013CA6","altColor":"#FFFFFF"},
+  "Big East": {"abbr":"BE","color":"#C4003E","altColor":"#FFFFFF"},
+  "Northeast Conference": {"abbr":"NEC","color":"#2E7D32","altColor":"#FFFFFF"},
+  "Conference-USA": {"abbr":"CUSA","color":"#6B2C91","altColor":"#FFFFFF"},
+  "WAC": {"abbr":"WAC","color":"#008080","altColor":"#FFFFFF","logo":"https://content.sportslogos.net/logos/153/4669/full/western_athletic_conference_logo_primary_19922010.png"},
+};

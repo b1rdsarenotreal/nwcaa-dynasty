@@ -7,13 +7,13 @@
 //   with results), a short program history, coaches and every season.
 // Routes: #/school/<name>, #/school/<name>/<sport>, #/school/<name>/<sport>/<year>.
 
-import { ctx, app, esc, dynasties, schoolLook, logoImg, confLogo, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261213121352';
-import { tournamentUrl } from './tournament.js?v=20261213121352';
-import { conferenceUrl } from './conference.js?v=20261213121352';
-import { cupStandings, cupYears, FINISH_LABEL } from './cup.js?v=20261213121352';
-import { schoolSeasons, schoolTotals, homeConference } from './views.js?v=20261213121352';
-import { pct } from './extract.js?v=20261213121352';
-import { appHref, openApp } from './live.js?v=20261213121352';
+import { ctx, app, esc, dynasties, schoolLook, logoImg, confLogo, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261213130148';
+import { tournamentUrl } from './tournament.js?v=20261213130148';
+import { conferenceUrl } from './conference.js?v=20261213130148';
+import { cupStandings, cupYears, FINISH_LABEL } from './cup.js?v=20261213130148';
+import { schoolSeasons, schoolTotals, homeConference } from './views.js?v=20261213130148';
+import { pct } from './extract.js?v=20261213130148';
+import { appHref, openApp } from './live.js?v=20261213130148';
 
 const enc = encodeURIComponent;
 export const schoolUrl = (name, sport, year) => `#/school/${enc(name)}${sport ? `/${enc(sport)}` : ''}${sport && year ? `/${year}` : ''}`;

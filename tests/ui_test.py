@@ -59,8 +59,17 @@ with sync_playwright() as p:
     # Membership before any sport app has a save: the founding board. A
     # pasted list, a school made by hand and dragged in, an edit, kept in
     # the directory right away.
-    t = visit(pg, "#/realign", "m-empty")
-    assert "No conferences yet" in t and "MEMBERSHIP" in t.upper(), t[:300]
+    # A browser holding the owner's earlier import (before the built-in
+    # list): the built-in founding list replaces it.
+    pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('nwcaa-realignment', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { const t = r.result.transaction('kv', 'readwrite'); t.objectStore('kv').put({ schools: { Stanford: { abbr: 'STAN', color: '#8C1515', conference: 'Big East', sports: ['w-hockey'] } }, conferences: { 'Big East': { abbr: 'BE', color: '#000000' } } }, 'directory'); t.oncomplete = () => { r.result.close(); res(); }; }; })""")
+    t = visit(pg, "#/realign", "m-founding")
+    assert "MEMBERSHIP" in t.upper() and "76 schools in 9 conferences" in t, t[:400]
+    pac = pg.eval_on_selector_all('[data-drop="Pac-10"] .ra-chip', "els => els.map(e => e.dataset.school)")
+    assert "Stanford" in pac and len(pac) == 9, pac
+    assert pg.locator('[data-drop="Northeast Conference"] .ra-chip').count() == 8
+    pg.click('[data-edit="Minnesota Duluth"]')
+    assert pg.eval_on_selector_all('.ra-sports input:checked', "els => els.map(e => e.value)") == ["w-hockey"]
+    pg.click("#modal [data-x]")
     pg.click("#ra-import")
     pg.fill("#ri-text", 'School,Abbr,Mascot,City,Color,Alt,Conference\nAurora State,AUR,Owls,"Aurora, Colo.",#5b2a86,#ffc24b,Pacific Conference\nBayview,BAY,Gulls,"Bayview, Calif.",0a6e8a,ffffff,Pacific Conference\nCedar Ridge,CR,Hawks,"Cedar Ridge, Iowa",#2e7d32,#ffffff,Heartland Conference\nDelmar\tDEL\tDolphins')
     pg.wait_for_timeout(150)
@@ -80,7 +89,7 @@ with sync_playwright() as p:
     assert d["schools"]["Evergreen Tech"]["conference"] == "Heartland Conference", d["schools"]["Evergreen Tech"]
     assert "w-hockey" not in d["schools"]["Evergreen Tech"]["sports"] and len(d["schools"]["Evergreen Tech"]["sports"]) == 9
     assert d["schools"]["Cedar Ridge"]["mascot"] == "Red Hawks" and d["schools"]["Bayview"]["color"] == "#0a6e8a"
-    assert set(d["conferences"]) == {"Pacific Conference", "Heartland Conference"}
+    assert set(d["conferences"]) == {"Pacific Conference", "Heartland Conference"} and "Stanford" not in d["schools"], "the old copy of Stanford was replaced"
     pg.reload(); pg.wait_for_selector('[data-drop="Heartland Conference"]')
     hl = pg.eval_on_selector_all('[data-drop="Heartland Conference"] .ra-chip', "els => els.map(e => e.dataset.school)")
     assert hl == ["Cedar Ridge", "Evergreen Tech"], hl

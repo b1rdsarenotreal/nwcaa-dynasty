@@ -1,19 +1,19 @@
 // App shell: loading the record book and the apps' saves, the top bar and
 // page routing.
 
-import { loadHistory, repairHistory, saveHistory, mergeDynasty } from './store.js?v=20261213121352';
-import { loadLive } from './live.js?v=20261213121352';
-import { extractDynasty } from './extract.js?v=20261213121352';
-import { renderCalendar } from './calendar.js?v=20261213121352';
-import { renderSports } from './sports-page.js?v=20261213121352';
-import { renderRealign } from './realign.js?v=20261213121352';
-import { renderBrackets } from './brackets.js?v=20261213121352';
-import { loadLogoTable } from './logos.js?v=20261213121352';
-import { renderSchool } from './school.js?v=20261213121352';
-import { renderTournament } from './tournament.js?v=20261213121352';
-import { renderConference, renderConferences } from './conference.js?v=20261213121352';
-import { ctx, app, esc } from './ui.js?v=20261213121352';
-import { renderHome, renderChampions, renderSchools, renderCup, renderData } from './views.js?v=20261213121352';
+import { loadHistory, repairHistory, saveHistory, mergeDynasty } from './store.js?v=20261213130148';
+import { loadLive } from './live.js?v=20261213130148';
+import { extractDynasty } from './extract.js?v=20261213130148';
+import { renderCalendar } from './calendar.js?v=20261213130148';
+import { renderSports } from './sports-page.js?v=20261213130148';
+import { renderRealign } from './realign.js?v=20261213130148';
+import { renderBrackets } from './brackets.js?v=20261213130148';
+import { loadLogoTable } from './logos.js?v=20261213130148';
+import { renderSchool } from './school.js?v=20261213130148';
+import { renderTournament } from './tournament.js?v=20261213130148';
+import { renderConference, renderConferences } from './conference.js?v=20261213130148';
+import { ctx, app, esc } from './ui.js?v=20261213130148';
+import { renderHome, renderChampions, renderSchools, renderCup, renderData } from './views.js?v=20261213130148';
 
 const VIEWS = { home: 'Home', calendar: 'Calendar', sports: 'Sports', champions: 'Champions', tournament: 'Tournaments', schools: 'Schools', conferences: 'Conferences', realign: 'Realignment', brackets: 'Brackets', cup: 'All-Sports Cup', data: 'Data' };
 const SUBVIEWS = { school: 'schools', conference: 'conferences' };

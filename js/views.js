@@ -1,13 +1,13 @@
 // Pages: home, champions, schools, a school, the all-sports cup, and data.
 
-import { assetUrl, ctx, app, modal, $, $$, esc, toast, dynasties, allSchools, school, schoolLook, logoImg, confLogo, readableOn, sportTag, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261213121352';
-import { tournamentUrl } from './tournament.js?v=20261213121352';
-import { conferenceUrl } from './conference.js?v=20261213121352';
-import { SPORTS, detectSport, customSport, isDynastyBackup, sportWord, sportFamily } from './sports.js?v=20261213121352';
-import { extractDynasty, EXTRACT_VERSION } from './extract.js?v=20261213121352';
-import { saveHistory, hydrateHistory, mergeDynasty, exportHistory, isHistoryBackup, emptyHistory } from './store.js?v=20261213121352';
-import { cupStandings, cupYears, finishPoints, FINISH_LABEL, CUP_POINTS } from './cup.js?v=20261213121352';
-import { calendarDays, calendarUrl, defaultDay, firstUnplayed, longDate } from './calendar.js?v=20261213121352';
+import { assetUrl, ctx, app, modal, $, $$, esc, toast, dynasties, allSchools, school, schoolLook, logoImg, confLogo, readableOn, sportTag, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261213130148';
+import { tournamentUrl } from './tournament.js?v=20261213130148';
+import { conferenceUrl } from './conference.js?v=20261213130148';
+import { SPORTS, detectSport, customSport, isDynastyBackup, sportWord, sportFamily } from './sports.js?v=20261213130148';
+import { extractDynasty, EXTRACT_VERSION } from './extract.js?v=20261213130148';
+import { saveHistory, hydrateHistory, mergeDynasty, exportHistory, isHistoryBackup, emptyHistory } from './store.js?v=20261213130148';
+import { cupStandings, cupYears, finishPoints, FINISH_LABEL, CUP_POINTS } from './cup.js?v=20261213130148';
+import { calendarDays, calendarUrl, defaultDay, firstUnplayed, longDate } from './calendar.js?v=20261213130148';
 
 // Home's "Across the NWCAA": the latest day with results and the next day
 // with games to play, each with its sports and counts, linking to the

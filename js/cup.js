@@ -12,7 +12,7 @@
 // The conference cup adds up its members' points in each sport (a school
 // counts for the conference it played that sport in that year).
 
-import { SPORTS } from './sports.js?v=20261213121352';
+import { SPORTS } from './sports.js?v=20261213130148';
 
 const sportRank = sp => { const i = Object.keys(SPORTS).indexOf(sp.id); return i < 0 ? 99 : i; };
 

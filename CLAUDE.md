@@ -27,17 +27,22 @@ apps: changes there aren't ported here, or here there, unless the owner asks.
 - Storage: `nwcaa-dynasty` (record book), `nwcaa-realignment` (keys 'plan'
   and 'directory'), `nwcaa-brackets` (bracket library), logo cache
   `nwcaa-logo-table-v1`.
-- No starting school list: `js/directory.js` is empty until the owner sends
-  the list (then fill it there, same shape as the AAU directory). Realignment
-  has a founding mode while no sport app has a save in this browser: schools
-  added by hand or imported (`parseSchoolList`: CSV/TSV lines `school, abbr,
-  mascot, city, color, alt color, conference, logo`, or the Download list
-  JSON) and their conferences are kept at once in 'directory'
-  ({ schools: name -> { abbr, mascot, city, color, altColor, logo,
-  conference, sports: [sport ids] }, conferences }). The sport apps should
-  start new leagues from it (and from `js/directory.js`). Once saves exist it
-  is the AAU realignment board; while fewer than three apps have saves, a
-  conference in any of them counts as an all-sports conference.
+- Founding list (`js/directory.js`, the owner's alignment, Dec. 2026): 76
+  schools in nine conferences (Pac-10, Big 12, SEC, Big Ten, ACC, Big East,
+  Northeast Conference, Conference-USA, WAC), each with `sports` (its
+  programs among the ten, from the NCAA Division I program lists; Minnesota
+  Duluth plays hockey only). Bump `DIRECTORY_VERSION` when it changes: a
+  browser's saved directory from before that version gives way to the
+  built-in list (schools added only in that browser are kept).
+- Realignment has a founding mode ("Membership") while no sport app has a
+  save in this browser: schools added by hand or imported (`parseSchoolList`:
+  CSV/TSV lines `school, abbr, mascot, city, color, alt color, conference,
+  logo`, or the Download list JSON) and every move are kept at once in
+  'directory' ({ schools: name -> { abbr, mascot, city, color, altColor,
+  logo, conference, sports: [sport ids] }, conferences, base }), layered over
+  `js/directory.js`. The sport apps should start new leagues from both. Once
+  saves exist it is the AAU realignment board; while fewer than three apps
+  have saves, a conference in any of them counts as an all-sports conference.
 - The look (`css/styles.css` top, "NWCAA" section at the end): deep plum
   `--board` #24103d, coral `--optic` #ff5f6d, gold `--stitch`; Big Shoulders
   Display headings, Barlow Condensed numbers, Figtree text; pill nav. The
