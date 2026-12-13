@@ -43,6 +43,11 @@ apps: changes there aren't ported here, or here there, unless the owner asks.
   `js/directory.js`. The sport apps should start new leagues from both. Once
   saves exist it is the AAU realignment board; while fewer than three apps
   have saves, a conference in any of them counts as an all-sports conference.
+- Moving the school list between browsers (the owner's ask, Dec. 2026):
+  Download list and Import a list are on the Realignment page in both
+  modes, and on the Data page (School list card: `downloadSchoolList`,
+  `openSchoolImport`, which opens the import on Realignment). The file is
+  the whole list (built-in and this browser's changes, logos included).
 - The look (`css/styles.css` top, "NWCAA" section at the end): deep plum
   `--board` #24103d, coral `--optic` #ff5f6d, gold `--stitch`; Big Shoulders
   Display headings, Barlow Condensed numbers, Figtree text; pill nav. The

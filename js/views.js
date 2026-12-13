@@ -1,13 +1,14 @@
 // Pages: home, champions, schools, a school, the all-sports cup, and data.
 
-import { assetUrl, ctx, app, modal, $, $$, esc, toast, dynasties, allSchools, school, schoolLook, logoImg, confLogo, readableOn, sportTag, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261213130259';
-import { tournamentUrl } from './tournament.js?v=20261213130259';
-import { conferenceUrl } from './conference.js?v=20261213130259';
-import { SPORTS, detectSport, customSport, isDynastyBackup, sportWord, sportFamily } from './sports.js?v=20261213130259';
-import { extractDynasty, EXTRACT_VERSION } from './extract.js?v=20261213130259';
-import { saveHistory, hydrateHistory, mergeDynasty, exportHistory, isHistoryBackup, emptyHistory } from './store.js?v=20261213130259';
-import { cupStandings, cupYears, finishPoints, FINISH_LABEL, CUP_POINTS } from './cup.js?v=20261213130259';
-import { calendarDays, calendarUrl, defaultDay, firstUnplayed, longDate } from './calendar.js?v=20261213130259';
+import { assetUrl, ctx, app, modal, $, $$, esc, toast, dynasties, allSchools, school, schoolLook, logoImg, confLogo, readableOn, sportTag, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261213133221';
+import { downloadSchoolList, openSchoolImport } from './realign.js?v=20261213133221';
+import { tournamentUrl } from './tournament.js?v=20261213133221';
+import { conferenceUrl } from './conference.js?v=20261213133221';
+import { SPORTS, detectSport, customSport, isDynastyBackup, sportWord, sportFamily } from './sports.js?v=20261213133221';
+import { extractDynasty, EXTRACT_VERSION } from './extract.js?v=20261213133221';
+import { saveHistory, hydrateHistory, mergeDynasty, exportHistory, isHistoryBackup, emptyHistory } from './store.js?v=20261213133221';
+import { cupStandings, cupYears, finishPoints, FINISH_LABEL, CUP_POINTS } from './cup.js?v=20261213133221';
+import { calendarDays, calendarUrl, defaultDay, firstUnplayed, longDate } from './calendar.js?v=20261213133221';
 
 // Home's "Across the NWCAA": the latest day with results and the next day
 // with games to play, each with its sports and counts, linking to the
@@ -302,7 +303,9 @@ export function renderData() {
     ${uploadBox()}
     <label class="check" style="margin-top:8px"><input type="checkbox" id="force-ask" ${ctx.forceAsk ? 'checked' : ''}> Ask which sport each file is, even when it's clear</label></div>
     <div class="card"><h2>Backups</h2><p class="small muted" style="margin-top:0">The history is saved in this browser. Download a backup to keep a copy or to move it to another device, and restore it there (or upload it on the home page).</p>
-      <div class="row"><button class="btn" id="d-export" ${ds.length ? '' : 'disabled'}>Download history backup</button><label class="btn">Restore history backup <input type="file" id="d-import" accept="application/json,.json" hidden></label><span class="spacer"></span><button class="btn danger" id="d-reset" ${ds.length ? '' : 'disabled'}>Clear all history</button></div></div>`;
+      <div class="row"><button class="btn" id="d-export" ${ds.length ? '' : 'disabled'}>Download history backup</button><label class="btn">Restore history backup <input type="file" id="d-import" accept="application/json,.json" hidden></label><span class="spacer"></span><button class="btn danger" id="d-reset" ${ds.length ? '' : 'disabled'}>Clear all history</button></div></div>
+    <div class="card"><h2>School list</h2><p class="small muted" style="margin-top:0">The NWCAA's schools and conferences as set on the Membership and Realignment pages in this browser, with their colors and logos. Download it to move it to another browser or device, then import it there.</p>
+      <div class="row"><button class="btn" id="d-list-export">Download school list</button><button class="btn" id="d-list-import">Import a school list</button></div></div>`;
   bindUpload();
   $('#force-ask').onchange = e => { ctx.forceAsk = e.target.checked; };
   $$('[data-rm]').forEach(b => (b.onclick = async () => {
@@ -311,6 +314,8 @@ export function renderData() {
     delete ctx.history.dynasties[b.dataset.rm]; await saveHistory(ctx.history); toast(`${d.sport.name} removed.`); renderData();
   }));
   $('#d-export').onclick = () => exportHistory(ctx.history);
+  $('#d-list-export').onclick = () => downloadSchoolList();
+  $('#d-list-import').onclick = () => openSchoolImport();
   $('#d-import').onchange = e => { handleFiles([...e.target.files]); e.target.value = ''; };
   $('#d-reset').onclick = async () => { if (!confirm('Clear all history in this browser? Download a backup first if you want to keep it.')) return; ctx.history = emptyHistory(); await saveHistory(ctx.history); toast('History cleared.'); renderData(); };
 }

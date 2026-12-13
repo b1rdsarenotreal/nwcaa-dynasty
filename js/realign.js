@@ -12,11 +12,11 @@
 // skips it for that sport). The apps mark a plan applied or skipped in their
 // own save (`league.realign[planId]`), which this page reads.
 
-import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261213130259';
-import { logoFor } from './logos.js?v=20261213130259';
-import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES, DIRECTORY_VERSION } from './directory.js?v=20261213130259';
-import { openApp, appHref } from './live.js?v=20261213130259';
-import { SPORTS } from './sports.js?v=20261213130259';
+import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261213133221';
+import { logoFor } from './logos.js?v=20261213133221';
+import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES, DIRECTORY_VERSION } from './directory.js?v=20261213133221';
+import { openApp, appHref } from './live.js?v=20261213133221';
+import { SPORTS } from './sports.js?v=20261213133221';
 
 export const REALIGN_KEY = 'nwcaa-realignment';
 const OUT = '__out__'; // the "Not in the NWCAA" tray
@@ -230,6 +230,8 @@ export function renderRealign() {
       <span class="spacer"></span>
       <button class="btn" id="ra-newschool">+ New school</button>
       <button class="btn" id="ra-newconf">+ Add a conference</button>
+      <button class="btn" id="ra-import">Import a list</button>
+      <button class="btn ghost" id="ra-export">Download list</button>
       <button class="btn ghost" id="ra-reset" ${n ? '' : 'disabled'}>Start over</button>
       ${saved ? '<button class="btn ghost danger" id="ra-withdraw">Withdraw saved plan</button>' : ''}
       <button class="btn primary" id="ra-save" ${n && dirty ? '' : 'disabled'}>${saved ? 'Save changes for the sports apps' : 'Save for the sports apps'}</button></div>`;
@@ -250,6 +252,8 @@ export function renderRealign() {
         ${saved ? `<section class="card"><h3>In the sports apps</h3>${status || '<p class="small muted">No sport app saves in this browser yet.</p>'}<p class="small muted">Each app shows the plan on its Offseason page, where you see what it means for that sport (schools that don't play it are left out) and apply it.</p></section>` : ''}
       </aside></div>`;
   bind();
+  // Asked for from the Data page.
+  if (ctx.raOpenImport) { ctx.raOpenImport = false; importModal(); }
 }
 const sortObj = o => Object.fromEntries(Object.entries(o).sort((a, b) => a[0].localeCompare(b[0])));
 const conferenceGlyph = () => `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="4" y="8" width="16" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="28" y="8" width="16" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 16h8M8 22h8M8 28h8M32 16h8M32 22h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -452,6 +456,10 @@ function importModal() {
   };
   modal.showModal();
 }
+// The Data page's School list card: download the list (loading it first),
+// or open Import a list on this page.
+export async function downloadSchoolList() { await loadDirectory(); exportDirectory(); }
+export function openSchoolImport() { ctx.raOpenImport = true; if (location.hash === '#/realign') renderRealign(); else location.hash = '#/realign'; }
 function exportDirectory() {
   const blob = new Blob([JSON.stringify({ nwcaa: 'school-list', saved: new Date().toISOString(), schools: dirSchools(), conferences: dirConfs() }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');

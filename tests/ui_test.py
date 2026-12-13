@@ -227,6 +227,27 @@ with sync_playwright() as p:
     assert "In the sports apps" in pg.locator("#app").inner_text()
     shot(pg, "l-realign")
 
+    # The school list (with logos set in this browser) downloads even once a
+    # sport app has a save, from Realignment and from the Data page, and
+    # imports into a fresh browser.
+    pg.click('[data-edit="Aurora State"]'); pg.fill("#rs-logo", "https://example.com/aurora.png"); pg.click("#rs-ok"); pg.wait_for_timeout(300)
+    with pg.expect_download() as dl: pg.click("#ra-export")
+    listfile = tmp / "schools.json"; dl.value.save_as(listfile)
+    got = json.loads(listfile.read_text())
+    assert got["schools"]["Aurora State"]["logo"] == "https://example.com/aurora.png" and len(got["schools"]) >= 76, len(got["schools"])
+    visit(pg, "#/data")
+    with pg.expect_download() as dl2: pg.click("#d-list-export")
+    assert json.loads(open(dl2.value.path()).read())["schools"]["Aurora State"]["logo"] == "https://example.com/aurora.png"
+    fresh = b.new_context().new_page()
+    fresh.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+    fresh.goto(U + "#/data"); fresh.wait_for_selector("#d-list-import"); fresh.click("#d-list-import")
+    fresh.wait_for_selector("#ri-file", state="attached"); fresh.set_input_files("#ri-file", str(listfile)); fresh.wait_for_timeout(300)
+    fresh.click("#ri-ok"); fresh.wait_for_timeout(500)
+    d2 = fresh.evaluate("new Promise(res => { const r = indexedDB.open('nwcaa-realignment'); r.onsuccess = () => { const g = r.result.transaction('kv').objectStore('kv').get('directory'); g.onsuccess = () => res(g.result); }; })")
+    assert d2["schools"]["Aurora State"]["logo"] == "https://example.com/aurora.png", "imported in the new browser"
+    assert fresh.locator('[data-drop="Pacific Conference"] [data-school="Aurora State"]').count() == 1
+    fresh.close()
+
     # The bracket editor: pool play from a template, a test run, saved to
     # the library the sport apps read.
     pg.goto(U + "#/brackets"); pg.wait_for_selector("#bk-new")
