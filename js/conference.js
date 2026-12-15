@@ -8,11 +8,11 @@
 // Routes: #/conferences, #/conference/<name>, #/conference/<name>/<sport>,
 // #/conference/<name>/<sport>/<year>.
 
-import { app, esc, dynasties, logoImg, confLogo, rec, confRec, seasonLabel, readableOn } from './ui.js?v=20261213140449';
-import { schoolUrl } from './school.js?v=20261213140449';
-import { tournamentUrl, bracketHtml, eventCard, nameNeed, isDouble, deBracketHtml } from './tournament.js?v=20261213140449';
-import { FINISH_LABEL } from './cup.js?v=20261213140449';
-import { pct } from './extract.js?v=20261213140449';
+import { app, esc, dynasties, logoImg, confLogo, rec, confRec, seasonLabel, readableOn } from './ui.js?v=20261214170259';
+import { schoolUrl } from './school.js?v=20261214170259';
+import { tournamentUrl, bracketHtml, eventCard, nameNeed, isDouble, deBracketHtml } from './tournament.js?v=20261214170259';
+import { FINISH_LABEL } from './cup.js?v=20261214170259';
+import { pct } from './extract.js?v=20261214170259';
 
 const enc = encodeURIComponent;
 export const conferenceUrl = (name, sport, year) => `#/conference/${enc(name)}${sport ? `/${enc(sport)}` : ''}${sport && year ? `/${year}` : ''}`;

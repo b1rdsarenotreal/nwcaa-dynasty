@@ -18,10 +18,13 @@ apps: changes there aren't ported here, or here there, unless the owner asks.
   so shared code matches). No women's/men's switch, one All-Sports Cup.
 - `js/sports.js`: ten sports in season order, each with `tag` (the
   `league.sport` its app writes), `color` (badges, Sports cards) and
-  `season`. Beach volleyball, tennis and water polo are new; detection for
-  them is by tag or name only until their apps exist. Ids match the AAU
-  apps' women's sports, so AAU women's backups also read here (the test
-  fixtures are those, until NWCAA apps have saves).
+  `season`. Beach volleyball, tennis and water polo are new (their apps
+  were built on other NWCAA engines, Dec. 2026): they're detected by tag or
+  name only (their line scores look like other sports'). Water polo has
+  `pkWins` (a shootout decides the result). Ids match the AAU apps' women's
+  sports, so AAU women's backups also read here (the test fixtures are
+  those, plus one two-season save from each of the three new apps,
+  `*-nwcaa.json.gz`).
 - `js/live.js`: `APPS` are `nwcaa-<sport>` folders; each app's database is
   its folder name, save key `<folder>-league`.
 - Storage: `nwcaa-dynasty` (record book), `nwcaa-realignment` (keys 'plan'

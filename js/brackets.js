@@ -7,9 +7,9 @@
 // key 'library': the hub writes it, the apps only read it). Each app's
 // conference tournament format menu lists the saved brackets.
 
-import { app, $, $$, esc, toast } from './ui.js?v=20261213140449';
+import { app, $, $$, esc, toast } from './ui.js?v=20261214170259';
 import { DAYS, DAY_NAMES, TEMPLATES, LIBRARY_DB, validate, simulate, refText, condText, ordinal, gameTime, poolStandings, roundRobin,
-  singleElimTemplate, doubleElimTemplate, poolPlayTemplate, finish, newId } from './bracket-core.js?v=20261213140449';
+  singleElimTemplate, doubleElimTemplate, poolPlayTemplate, finish, newId } from './bracket-core.js?v=20261214170259';
 
 // ---------- the library ----------
 function idb() {

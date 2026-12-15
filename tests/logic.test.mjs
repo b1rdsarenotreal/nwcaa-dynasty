@@ -21,8 +21,10 @@ const backups = Object.fromEntries(files.map(f => [f.replace('.json.gz', ''), lo
 
 check('every dynasty backup is recognized as its sport', () => {
   const want = { 'volleyball-women': 'w-volleyball', 'softball-softball': 'softball', 'soccer-women': 'w-soccer', 'fhockey-women': 'field-hockey',
-    'basketball-women': 'w-basketball', 'lacrosse-women': 'w-lacrosse', 'hockey-women': 'w-hockey' };
-  assert.equal(files.length, 7);
+    'basketball-women': 'w-basketball', 'lacrosse-women': 'w-lacrosse', 'hockey-women': 'w-hockey',
+    // One simulated season from each NWCAA app with no AAU original (Dec. 2026).
+    'wpolo-nwcaa': 'water-polo', 'tennis-nwcaa': 'tennis', 'beach-nwcaa': 'beach-volleyball' };
+  assert.equal(files.length, 10);
   for (const [k, lg] of Object.entries(backups)) {
     assert.ok(isDynastyBackup(lg));
     const { sport, sure } = detectSport(lg);
@@ -49,6 +51,7 @@ check('every dynasty backup is recognized as its sport', () => {
   // every sport is told by its line scores (women's basketball's four
   // quarters aren't volleyball sets; lacrosse scores more than field hockey).
   for (const [k, lg] of Object.entries(backups)) {
+    if (k.endsWith('-nwcaa')) continue; // the new sports are told by their tag
     const want = detectSport(lg).sport.id;
     assert.equal(detectSport({ ...lg, sport: undefined, name: 'My League' }).sport.id, want, `${k} without its tag`);
   }
@@ -61,6 +64,7 @@ check('results follow each sport\'s rules', () => {
   assert.equal(resultFor(pkGame, 'A', SPORTS['w-soccer']), 'T', 'soccer: a shootout is a tie in the record');
   assert.equal(resultFor(pkGame, 'A', SPORTS['field-hockey']), 'W', 'field hockey: the shootout winner gets the win');
   assert.equal(resultFor(pkGame, 'B', SPORTS['field-hockey']), 'L');
+  assert.equal(resultFor(pkGame, 'A', SPORTS['water-polo']), 'W', 'water polo: the shootout winner gets the win too');
 });
 
 const H = emptyHistory();
@@ -97,7 +101,7 @@ check('each season\'s champions, records and finishes', () => {
 check('the all-sports cup', () => {
   assert.deepEqual(cupYears(H), [2030, 2031]);
   const c = cupStandings(H, 2031);
-  assert.equal(c.sports.length, 7);
+  assert.equal(c.sports.length, 10);
   assert.deepEqual(c.sports.map(x => x.id), Object.keys(SPORTS).filter(id => ext[id]), 'in season order');
   const champs = Object.values(H.dynasties).map(d => d.years[2031].champion);
   for (const x of c.schools) assert.equal(x.total, Object.values(x.bySport).reduce((a, b) => a + b, 0));

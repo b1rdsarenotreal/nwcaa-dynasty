@@ -12,11 +12,11 @@
 // skips it for that sport). The apps mark a plan applied or skipped in their
 // own save (`league.realign[planId]`), which this page reads.
 
-import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261213140449';
-import { logoFor } from './logos.js?v=20261213140449';
-import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES, DIRECTORY_VERSION } from './directory.js?v=20261213140449';
-import { openApp, appHref } from './live.js?v=20261213140449';
-import { SPORTS } from './sports.js?v=20261213140449';
+import { ctx, app, modal, $, $$, esc, toast, readableOn, schoolLook, assetUrl } from './ui.js?v=20261214170259';
+import { logoFor } from './logos.js?v=20261214170259';
+import { DIRECTORY_SCHOOLS, DIRECTORY_CONFERENCES, DIRECTORY_VERSION } from './directory.js?v=20261214170259';
+import { openApp, appHref } from './live.js?v=20261214170259';
+import { SPORTS } from './sports.js?v=20261214170259';
 
 export const REALIGN_KEY = 'nwcaa-realignment';
 const OUT = '__out__'; // the "Not in the NWCAA" tray

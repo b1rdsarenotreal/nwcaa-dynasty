@@ -52,7 +52,7 @@ export const SPORTS = {
   'field-hockey': { name: 'Field Hockey', short: 'FH', color: '#2f7fd1', season: 'fall', gender: W, tag: 'field-hockey', finals: 'Final Four', pkWins: true, reg: 4, unit: 'match', start: START.fallFri },
   'w-basketball': { name: 'Basketball', short: 'BB', color: '#e07a1f', season: 'winter', gender: W, tag: 'basketball', finals: 'Final Four', reg: 4, unit: 'game', start: START.novMon },
   'w-hockey': { name: 'Ice Hockey', short: 'IH', color: '#4aa3c8', season: 'winter', gender: W, tag: 'hockey', finals: 'Frozen Four', ties: true, reg: 3, unit: 'game', start: START.octMon },
-  'water-polo': { name: 'Water Polo', short: 'WP', color: '#1b6fa8', season: 'spring', gender: W, tag: 'water-polo', finals: 'National Championship', reg: 4, unit: 'game', start: START.janMon },
+  'water-polo': { name: 'Water Polo', short: 'WP', color: '#1b6fa8', season: 'spring', gender: W, tag: 'water-polo', finals: 'National Championship', pkWins: true, reg: 4, unit: 'game', start: START.janMon },
   tennis: { name: 'Tennis', short: 'Ten', color: '#9bb31c', season: 'spring', gender: W, tag: 'tennis', finals: 'National Championships', unit: 'match', start: START.janFri2 },
   softball: { name: 'Softball', short: 'SB', color: '#e0b21f', season: 'spring', gender: W, tag: 'softball', finals: "Women's College World Series", reg: 7, unit: 'game', innings: true, start: START.febFri2 },
   'w-lacrosse': { name: 'Lacrosse', short: 'Lax', color: '#7b4bc4', season: 'spring', gender: W, tag: 'lacrosse', finals: 'Final Four', reg: 4, unit: 'game', start: START.janMon },

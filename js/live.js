@@ -6,7 +6,7 @@
 // with a localStorage copy as a fallback). The hub reads them on load, never
 // writes to them, and never creates a database an app hasn't made.
 
-import { SPORTS } from './sports.js?v=20261213140449';
+import { SPORTS } from './sports.js?v=20261214170259';
 
 // app: folder on the site (and its database); one save each, all women's.
 // The apps are built one at a time; a folder with no app yet just has no save.

@@ -101,7 +101,7 @@ with sync_playwright() as p:
     pg.set_input_files("#up-file", files)
     pg.wait_for_function("document.querySelector('#app').innerText.includes('Latest national champions')", timeout=20000)
     t = visit(pg, "#/home", "b-home")
-    assert "7 sports" in t and "All-Sports Cup" in t
+    assert "10 sports" in t and "All-Sports Cup" in t
     for c in champs.values(): assert c in t, c
 
     t = visit(pg, "#/champions", "c-champions")
@@ -116,7 +116,7 @@ with sync_playwright() as p:
     shot(pg, "c-champions-soccer")
 
     # National tournament brackets: every sport's 2031 tournament, with its champion.
-    ids = {"volleyball-women": "w-volleyball", "softball-softball": "softball", "soccer-women": "w-soccer", "fhockey-women": "field-hockey", "basketball-women": "w-basketball", "lacrosse-women": "w-lacrosse", "hockey-women": "w-hockey"}
+    ids = {"volleyball-women": "w-volleyball", "softball-softball": "softball", "soccer-women": "w-soccer", "fhockey-women": "field-hockey", "basketball-women": "w-basketball", "lacrosse-women": "w-lacrosse", "hockey-women": "w-hockey", "wpolo-nwcaa": "water-polo", "tennis-nwcaa": "tennis", "beach-nwcaa": "beach-volleyball"}
     for fname, champ in champs.items():
         sid = ids[fname.replace(".json", "")]
         t = visit(pg, f"#/tournament/{sid}/2031", f"t-{sid}")
@@ -173,14 +173,14 @@ with sync_playwright() as p:
 
     # The history survives a reload; a history backup restores it elsewhere.
     t = visit(pg, "#/data", "g-data")
-    assert t.count("Remove") == 7
+    assert t.count("Remove") == 10
     with pg.expect_download() as dl: pg.click("#d-export")
     path = tmp / "history.json"; dl.value.save_as(path)
     pg.click("#d-reset"); pg.wait_for_timeout(300)
     assert "Nothing uploaded yet" in pg.locator("#app").inner_text()
     pg.set_input_files("#d-import", str(path)); pg.wait_for_timeout(800)
     t = visit(pg, "#/data")
-    assert t.count("Remove") == 7, "restored from the history backup"
+    assert t.count("Remove") == 10, "restored from the history backup"
 
     # A sport app opened but no season started (the app saves its new
     # dynasty right away): still Membership, and a plan saved earlier, back

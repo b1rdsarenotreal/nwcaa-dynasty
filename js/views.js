@@ -1,14 +1,14 @@
 // Pages: home, champions, schools, a school, the all-sports cup, and data.
 
-import { assetUrl, ctx, app, modal, $, $$, esc, toast, dynasties, allSchools, school, schoolLook, logoImg, confLogo, readableOn, sportTag, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261213140449';
-import { downloadSchoolList, openSchoolImport } from './realign.js?v=20261213140449';
-import { tournamentUrl } from './tournament.js?v=20261213140449';
-import { conferenceUrl } from './conference.js?v=20261213140449';
-import { SPORTS, detectSport, customSport, isDynastyBackup, sportWord, sportFamily } from './sports.js?v=20261213140449';
-import { extractDynasty, EXTRACT_VERSION } from './extract.js?v=20261213140449';
-import { saveHistory, hydrateHistory, mergeDynasty, exportHistory, isHistoryBackup, emptyHistory } from './store.js?v=20261213140449';
-import { cupStandings, cupYears, finishPoints, FINISH_LABEL, CUP_POINTS } from './cup.js?v=20261213140449';
-import { calendarDays, calendarUrl, defaultDay, firstUnplayed, longDate } from './calendar.js?v=20261213140449';
+import { assetUrl, ctx, app, modal, $, $$, esc, toast, dynasties, allSchools, school, schoolLook, logoImg, confLogo, readableOn, sportTag, rec, confRec, seasonLabel, seasonSpan } from './ui.js?v=20261214170259';
+import { downloadSchoolList, openSchoolImport } from './realign.js?v=20261214170259';
+import { tournamentUrl } from './tournament.js?v=20261214170259';
+import { conferenceUrl } from './conference.js?v=20261214170259';
+import { SPORTS, detectSport, customSport, isDynastyBackup, sportWord, sportFamily } from './sports.js?v=20261214170259';
+import { extractDynasty, EXTRACT_VERSION } from './extract.js?v=20261214170259';
+import { saveHistory, hydrateHistory, mergeDynasty, exportHistory, isHistoryBackup, emptyHistory } from './store.js?v=20261214170259';
+import { cupStandings, cupYears, finishPoints, FINISH_LABEL, CUP_POINTS } from './cup.js?v=20261214170259';
+import { calendarDays, calendarUrl, defaultDay, firstUnplayed, longDate } from './calendar.js?v=20261214170259';
 
 // Home's "Across the NWCAA": the latest day with results and the next day
 // with games to play, each with its sports and counts, linking to the
